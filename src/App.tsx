@@ -1,27 +1,18 @@
-import { createSignal } from 'solid-js';
-import logo from './logo.svg';
-import './App.css';
+import { createMemo, createSignal, createStore } from "solid-js";
 
 export default function App() {
-  const [count, setCount] = createSignal(0);
+  const [items] = createStore([[1], [2]]);
+  const [index, setIndex] = createSignal(0);
+
+  const selected = createMemo(() => items[index()]);
 
   return (
-    <header class="header">
-      <img src={logo} class="logo" alt="Solid logo" />
-      <p>
-        Edit <code>src/App.tsx</code> and save to reload.
-      </p>
-      <button class="increment" onClick={() => setCount(count() + 1)}>
-        Clicks: {count()}
+    <main>
+      <p>Selected value: {selected()[0]}</p>
+
+      <button type="button" onClick={() => setIndex((current) => current + 1)}>
+        Next
       </button>
-      <a
-        class="link"
-        href="https://v2.solidjs.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Learn Solid
-      </a>
-    </header>
+    </main>
   );
 }
